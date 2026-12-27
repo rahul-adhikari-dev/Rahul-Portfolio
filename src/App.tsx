@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { Early } from './Early'
 import { Hero } from './Hero'
 import { Work } from './Work'
@@ -23,6 +23,11 @@ function SkySwitch() {
 const FOOT = [1, 3, 4].map((l, i) => ridgePath(l, 1600, 420, -1.9 + i * 0.4, 1.1, [-0.46, -0.52, -0.48][i]))
 
 export function App() {
+  useEffect(() => {
+    // The browser looks for #work before React has rendered it.
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <>
       <a className="skip" href="#work">
